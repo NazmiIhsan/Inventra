@@ -3,7 +3,7 @@
 @section('title', 'Add Product')
 
 @section('content_header')
-    <h1>Add Product</h1>
+    <h1>Add Products</h1>
 @stop
 
 
