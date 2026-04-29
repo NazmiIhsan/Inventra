@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: inventra_app
+    volumes:
+      - .:/var/www
+    depends_on:
+      - db
+
+  webserver:
+    image: nginx:latest
+    container_name: inventra_nginx
+    ports:
+      - "8000:80"
+    volumes:
+      - .:/var/www
+      - ./nginx:/etc/nginx/conf.d
+    depends_on:
+      - app
+
+  db:
+    image: mysql:8
+    container_name: inventra_db
+    restart: always
+    environment:
+      MYSQL_DATABASE: inventra
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+      
+  
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: inventra_pma
+    ports:
+      - "8080:80"
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: root
+    depends_on:
+      - db
+
